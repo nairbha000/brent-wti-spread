@@ -44,11 +44,23 @@ Daily spot prices from the U.S. Energy Information Administration (EIA):
 
 **Spot vs. futures.** In early October 2026 the futures spread was roughly $11 to $13, while the EIA spot spread was above $30. Spot Brent reflects physical North Sea cargoes, which were squeezed far harder than the futures contract. The two measures can tell very different stories during a crisis.
 
-**The backtest is too good to trust, and the risk numbers show why.** A 91% hit rate came with a Sharpe of only 0.69, because the few losses were large: the worst single day (−$22.57/bbl) erased the profit of about ten average trades. Daily spread changes have a −0.35 autocorrelation: a move one day tends to reverse the next. Brent and WTI spot prices are assessed at different times and places, so part of what the rule "trades" is a pricing-time mismatch (nonsynchronous pricing), not a real opportunity. This holds up when tested: the autocorrelation is negative in every one of the 17 years, and still −0.25 without March–June 2020, so a few outlier days do not explain it. Removing March–June 2020 alone cuts total PnL by 28%. A real test would use futures, include transaction and roll costs, and tune parameters out of sample.
+**The backtest is too good to trust, and the risk numbers show why.** A 91% hit rate came with a Sharpe of only 0.69, because the few losses were large: the worst single day (−$22.57/bbl) erased the profit of about ten average trades. Daily spread changes have a −0.35 autocorrelation: a move one day tends to reverse the next. Brent and WTI spot prices are assessed at different times and places, so part of what the rule "trades" is a pricing-time mismatch (nonsynchronous pricing), not a real opportunity. This holds up when tested: the autocorrelation is negative in every one of the 17 years, and still −0.25 without March–June 2020, so a few outlier days do not explain it. Removing March–June 2020 alone cuts total PnL by 28%. A real test would use futures, include roll costs, and tune parameters out of sample.
+
+**Transaction costs don't kill it, which is itself a warning sign.** Charging a flat cost per side, in $/bbl of spread, every time the position changes:
+
+| Cost per side | Total PnL ($/bbl) | Avg trade | Hit rate | Sharpe |
+|---|---|---|---|---|
+| $0.00 | 231.77 | 2.27 | 91.2% | 0.69 |
+| $0.05 | 221.57 | 2.17 | 90.2% | 0.67 |
+| $0.10 | 211.37 | 2.07 | 89.2% | 0.64 |
+| $0.25 | 180.77 | 1.77 | 85.3% | 0.55 |
+| $0.50 | 129.77 | 1.27 | 77.5% | 0.39 |
+
+The break-even cost is **$1.14 per side**, far above what trading a liquid futures spread usually costs. A gap that wide between the "edge" and realistic costs is more consistent with the nonsynchronous-pricing artifact above than with a real opportunity: if a spread trade really earned $2 a round trip on liquid benchmarks, it would be competed away. Costs are a flat per-side charge; slippage on stress days like April 2020 would be much larger.
 
 ## Limitations
 - Spot prices can't be traded directly; a real trade would use futures (and roll costs)
-- No transaction costs, slippage, or position sizing
+- Costs are a flat per-side charge (see the cost table); no slippage model or position sizing
 - Parameters (60-day window, ±2 entry) were not optimized out of sample
 - Extreme days like April 2020 dominate the statistics
 - Sharpe is computed on daily PnL in $/bbl with no capital base, so it measures consistency, not return on capital

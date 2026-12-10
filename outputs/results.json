@@ -14,6 +14,7 @@
   "dislocation_episodes": 218,
   "backtest": {
     "entry_z": 2.0,
+    "cost_per_side": 0.0,
     "exit_z": 0.5,
     "num_trades": 102,
     "hit_rate_pct": 91.2,
@@ -50,5 +51,43 @@
     },
     "years_negative": 17,
     "years_tested": 17
-  }
+  },
+  "cost_sensitivity": [
+    {
+      "cost_per_side": 0.0,
+      "total_pnl_per_bbl": 231.77,
+      "avg_trade_pnl": 2.27,
+      "hit_rate_pct": 91.2,
+      "sharpe_annualized": 0.69
+    },
+    {
+      "cost_per_side": 0.05,
+      "total_pnl_per_bbl": 221.57,
+      "avg_trade_pnl": 2.17,
+      "hit_rate_pct": 90.2,
+      "sharpe_annualized": 0.67
+    },
+    {
+      "cost_per_side": 0.1,
+      "total_pnl_per_bbl": 211.37,
+      "avg_trade_pnl": 2.07,
+      "hit_rate_pct": 89.2,
+      "sharpe_annualized": 0.64
+    },
+    {
+      "cost_per_side": 0.25,
+      "total_pnl_per_bbl": 180.77,
+      "avg_trade_pnl": 1.77,
+      "hit_rate_pct": 85.3,
+      "sharpe_annualized": 0.55
+    },
+    {
+      "cost_per_side": 0.5,
+      "total_pnl_per_bbl": 129.77,
+      "avg_trade_pnl": 1.27,
+      "hit_rate_pct": 77.5,
+      "sharpe_annualized": 0.39
+    }
+  ],
+  "breakeven_cost_per_side": 1.14
 }
