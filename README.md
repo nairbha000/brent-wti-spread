@@ -1,5 +1,7 @@
 # Brent–WTI Crude Oil Spread Analysis
 
+[![tests](https://github.com/nairbha000/brent-wti-spread/actions/workflows/tests.yml/badge.svg)](https://github.com/nairbha000/brent-wti-spread/actions/workflows/tests.yml) ![Python](https://img.shields.io/badge/python-3.11-blue) ![License: MIT](https://img.shields.io/badge/license-MIT-green)
+
 Brent (North Sea) and WTI (Cushing, Oklahoma) are the two main global crude oil benchmarks. The gap between them, the Brent–WTI spread, reflects transport costs, U.S. supply, export policy, and storage conditions. This project measures how the spread has behaved since 2010, flags unusual moves, and tests whether those moves tend to reverse.
 
 ## Questions
